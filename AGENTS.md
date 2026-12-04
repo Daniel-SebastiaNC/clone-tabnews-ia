@@ -21,6 +21,9 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── lint.yml  # Workflow do GitHub Actions (ESLint e Prettier em PRs)
 ├── app/
 │   ├── confetti-effect.js  # Componente client-side para animação de confete
 │   ├── global.css          # Estilos globais importados pelo layout raiz

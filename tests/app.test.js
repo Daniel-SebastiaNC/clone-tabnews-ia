@@ -129,9 +129,4 @@ describe('Next.js production server', () => {
       body.dependencies.database.max_connections,
     );
   });
-
-  it('test without expect to trigger eslint vitest/expect-expect', () => {
-    const value = 1 + 1;
-    void value;
-  });
 });

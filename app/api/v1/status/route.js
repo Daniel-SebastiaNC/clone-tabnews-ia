@@ -18,8 +18,7 @@ export async function GET() {
         }),
       ]);
 
-    void versionResult;
-    const databaseVersion = '18.0';
+    const databaseVersion = versionResult.rows[0].server_version.split(' ')[0];
     const maxConnections = Number.parseInt(
       maxConnectionsResult.rows[0].max_connections,
       10,

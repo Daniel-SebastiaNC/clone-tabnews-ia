@@ -74,7 +74,15 @@ describe('Next.js production server', () => {
 
     serverProcess = spawn(
       process.execPath,
-      [nextBin, 'start', '-p', String(port), '-H', '127.0.0.1'],
+      [
+        '--env-file-if-exists=.env.development',
+        nextBin,
+        'start',
+        '-p',
+        String(port),
+        '-H',
+        '127.0.0.1',
+      ],
       {
         stdio: 'ignore',
       },
@@ -99,5 +107,26 @@ describe('Next.js production server', () => {
     const response = await fetch(`${baseUrl}/endereco-que-nao-existe`);
 
     expect(response.status).toBe(404);
+  });
+
+  it('returns 200 and database status on GET /api/v1/status', async () => {
+    const response = await fetch(`${baseUrl}/api/v1/status`);
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+
+    const parsedUpdatedAt = new Date(body.updated_at).toISOString();
+    expect(body.updated_at).toBe(parsedUpdatedAt);
+
+    expect(body.dependencies.database.version).toBe('19.0');
+    expect(body.dependencies.database.max_connections).toBeTypeOf('number');
+    expect(body.dependencies.database.max_connections).toBeGreaterThan(0);
+    expect(body.dependencies.database.opened_connections).toBeTypeOf('number');
+    expect(
+      body.dependencies.database.opened_connections,
+    ).toBeGreaterThanOrEqual(1);
+    expect(body.dependencies.database.opened_connections).toBeLessThanOrEqual(
+      body.dependencies.database.max_connections,
+    );
   });
 });

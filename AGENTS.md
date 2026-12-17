@@ -14,6 +14,7 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 - **Biblioteca UI:** React `^19.0.0` e `react-dom` `^19.0.0`
 - **Efeitos / UI adicional:** `react-confetti` `^6.4.0`
 - **Linguagem:** JavaScript (arquivos `.js`, sem TypeScript configurado no momento)
+- **Banco de dados local:** PostgreSQL `19.0` via Docker (`compose.yaml`) com credenciais em `.env.development` e cliente `pg` (`infra/database.js`)
 - **Estilização:** CSS global (`app/global.css`)
 - **Gerenciador de pacotes:** `npm` (com `package-lock.json`)
 
@@ -26,10 +27,16 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 │       ├── lint.yml  # Workflow do GitHub Actions (ESLint e Prettier em PRs)
 │       └── test.yml  # Workflow do GitHub Actions (build e testes Vitest em PRs)
 ├── app/
-│   ├── confetti-effect.js  # Componente client-side para animação de confete
-│   ├── global.css          # Estilos globais importados pelo layout raiz
-│   ├── layout.js           # RootLayout (html lang="pt-BR", metadata)
-│   └── page.js             # Página inicial (HomePage, dinâmica via API do TabNews)
+│   ├── api/
+│   │   └── v1/
+│   │       └── status/
+│   │           └── route.js  # Endpoint GET /api/v1/status (saúde e métricas do banco)
+│   ├── confetti-effect.js    # Componente client-side para animação de confete
+│   ├── global.css            # Estilos globais importados pelo layout raiz
+│   ├── layout.js             # RootLayout (html lang="pt-BR", metadata)
+│   └── page.js               # Página inicial (HomePage, dinâmica via API do TabNews)
+├── infra/
+│   └── database.js           # Pool de conexões e helper `query` para PostgreSQL (`pg`)
 ├── tests/
 │   └── app.test.js   # Testes de integração com Vitest (sobe e desliga servidor Next.js)
 ├── .husky/
@@ -37,7 +44,9 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 ├── .gitignore        # Ignora node_modules/ e .next/
 ├── .prettierignore   # Arquivos e diretórios ignorados pelo Prettier
 ├── .prettierrc       # Configuração do Prettier (aspas simples, ponto e vírgula, 2 espaços)
-├── eslint.config.mjs # Configuração oficial do ESLint para Next.js (core-web-vitals + prettier)
+├── .env.development  # Variáveis de ambiente locais (credenciais do PostgreSQL)
+├── compose.yaml      # Definição do serviço PostgreSQL 19.0 no Docker
+├── eslint.config.mjs # Configuração oficial do ESLint para Next.js (core-web-vitals + vitest + prettier)
 ├── package.json      # Dependências e scripts npm
 ├── vitest.config.mjs # Configuração do Vitest
 └── README.md         # Título do repositório
@@ -48,6 +57,9 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 - `npm run dev` — Inicia o servidor de desenvolvimento (`next dev`).
 - `npm run build` — Gera o build de produção (`next build`). Use para validar alterações antes de finalizar tarefas.
 - `npm run start` — Inicia o servidor de produção (`next start`).
+- `npm run services:up` — Sobe o PostgreSQL 19.0 local em background via Docker Compose.
+- `npm run services:stop` — Para o container do PostgreSQL sem removê-lo.
+- `npm run services:down` — Para e remove os containers definidos no `compose.yaml`.
 - `npm run lint` — Executa o ESLint (`eslint .`) usando `eslint-config-next/core-web-vitals`.
 - `npm run format` — Formata os arquivos do projeto com o Prettier (`prettier --write .`).
 - `npm run format:check` — Verifica a formatação dos arquivos com o Prettier (`prettier --check .`).
@@ -64,4 +76,5 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 
 1. **Mantenha o escopo enxuto:** Como o projeto está no início, evite introduzir abstrações, bibliotecas ou configurações pesadas (como TypeScript, Tailwind, etc.) sem que seja explicitamente solicitado.
 2. **Verifique o build:** Após editar código em `app/`, execute `npm run build` para garantir que não há erros de compilação ou roteamento.
-3. **Atualize este arquivo:** Ao adicionar novas ferramentas, variáveis de ambiente, testes, rotas relevantes ou banco de dados, atualize o `AGENTS.md` para manter o contexto sincronizado.
+3. **Testes E2E obrigatórios para rotas:** Toda rota (página ou endpoint de API) precisa de um teste E2E em `tests/` que acesse o servidor Next.js e o banco de dados reais (sem mocks).
+4. **Atualize este arquivo:** Ao adicionar novas ferramentas, variáveis de ambiente, testes, rotas relevantes ou banco de dados, atualize o `AGENTS.md` para manter o contexto sincronizado.

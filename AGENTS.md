@@ -14,6 +14,7 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 - **Biblioteca UI:** React `^19.0.0` e `react-dom` `^19.0.0`
 - **Efeitos / UI adicional:** `react-confetti` `^6.4.0`
 - **Linguagem:** JavaScript (arquivos `.js`, sem TypeScript configurado no momento)
+- **Runtime:** Node.js `26.x` (fixado em `engines.node` no `package.json`, `.nvmrc` e usado pelo CI via `node-version-file`)
 - **Banco de dados local:** PostgreSQL `19.0` via Docker (`compose.yaml`) com credenciais em `.env.development` e cliente `pg` (`infra/database.js`)
 - **Estilização:** CSS global (`app/global.css`)
 - **Gerenciador de pacotes:** `npm` (com `package-lock.json`)
@@ -41,6 +42,7 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 │   └── app.test.js   # Testes de integração com Vitest (sobe e desliga servidor Next.js)
 ├── .husky/
 │   └── pre-commit    # Hook de pre-commit do Husky (executa npx lint-staged)
+├── .nvmrc            # Versão do Node.js para o nvm (26)
 ├── .gitignore        # Ignora node_modules/ e .next/
 ├── .prettierignore   # Arquivos e diretórios ignorados pelo Prettier
 ├── .prettierrc       # Configuração do Prettier (aspas simples, ponto e vírgula, 2 espaços)

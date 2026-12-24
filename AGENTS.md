@@ -78,3 +78,4 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 2. **Verifique o build:** Após editar código em `app/`, execute `npm run build` para garantir que não há erros de compilação ou roteamento.
 3. **Testes E2E obrigatórios para rotas:** Toda rota (página ou endpoint de API) precisa de um teste E2E em `tests/` que acesse o servidor Next.js e o banco de dados reais (sem mocks).
 4. **Atualize este arquivo:** Ao adicionar novas ferramentas, variáveis de ambiente, testes, rotas relevantes ou banco de dados, atualize o `AGENTS.md` para manter o contexto sincronizado.
+5. **Siga o GitHub Flow:** Sempre parta da `main` atualizada (`git checkout main && git pull`) e crie uma branch nova para cada alteração. Abra um Pull Request para a `main` e faça o merge por ele. Após o merge, apague a branch local (`git branch -d <branch>`) e a remota (`git push origin --delete <branch>`), e volte para a `main` atualizada.

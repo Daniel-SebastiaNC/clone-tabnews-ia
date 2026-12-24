@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import net from 'node:net';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 const require = createRequire(import.meta.url);
 
@@ -128,5 +128,17 @@ describe('Next.js production server', () => {
     expect(body.dependencies.database.opened_connections).toBeLessThanOrEqual(
       body.dependencies.database.max_connections,
     );
+  });
+});
+
+const unusedVariable = 1;
+
+vi.mock('pg');
+
+describe('never executed expect', () => {
+  it('has an expect that never runs', () => {
+    if (false) {
+      expect(1).toBe(1);
+    }
   });
 });

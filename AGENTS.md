@@ -48,9 +48,9 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 ├── .prettierrc       # Configuração do Prettier (aspas simples, ponto e vírgula, 2 espaços)
 ├── .env.development  # Variáveis de ambiente locais (credenciais do PostgreSQL)
 ├── compose.yaml      # Definição do serviço PostgreSQL 19.0 no Docker
-├── eslint.config.mjs # Configuração oficial do ESLint para Next.js (core-web-vitals + vitest + prettier)
+├── eslint.config.mjs # Configuração do ESLint (@eslint/js recommended + core-web-vitals + vitest + bloqueio de mocks + prettier)
 ├── package.json      # Dependências e scripts npm
-├── vitest.config.mjs # Configuração do Vitest
+├── vitest.config.mjs # Configuração do Vitest (expect.requireAssertions ativado)
 └── README.md         # Título do repositório
 ```
 
@@ -62,7 +62,7 @@ Instruções e contexto do repositório para agentes de IA que trabalham neste p
 - `npm run services:up` — Sobe o PostgreSQL 19.0 local em background via Docker Compose.
 - `npm run services:stop` — Para o container do PostgreSQL sem removê-lo.
 - `npm run services:down` — Para e remove os containers definidos no `compose.yaml`.
-- `npm run lint` — Executa o ESLint (`eslint .`) usando `eslint-config-next/core-web-vitals`.
+- `npm run lint` — Executa o ESLint (`eslint .`) usando `@eslint/js` recommended, `eslint-config-next/core-web-vitals` e `vitest/no-restricted-vi-methods` (bloqueia `vi.mock`, `vi.fn`, `vi.spyOn` etc. nos testes).
 - `npm run format` — Formata os arquivos do projeto com o Prettier (`prettier --write .`).
 - `npm run format:check` — Verifica a formatação dos arquivos com o Prettier (`prettier --check .`).
 - `npm test` — Executa o build de produção (`npm run build`) e roda os testes de integração com Vitest (`vitest run`).
